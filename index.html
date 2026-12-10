@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amir Harrouche — Voix off · UGC · MediaFace</title>
+<meta name="claude:search" content="Portfolio d'un artiste voix off, créateur UGC et MediaFace, en arabe, français et anglais. On y écoute des démos audio avec une onde sonore, on regarde des vidéos et des photos, et on envoie une demande via WhatsApp ou Telegram. Style élégant blanc, beige et bordeaux.">
+<meta name="description" content="Amir Harrouche : voix off, UGC et MediaFace en arabe, français et anglais. Plus de 500 projets de voix off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#accueil" id="brand"></a>
+  <nav class="links">
+    <a href="#talents" data-i="navTalents"></a>
+    <a href="#galerie" data-i="navGallery"></a>
+    <a href="#contact" data-i="navContact"></a>
+    <a href="#reseaux" data-i="navSocial"></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Langue">
+    <button data-lang="ar">ع</button><button data-lang="fr">FR</button><button data-lang="en">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Présentation -->
+  <section class="hero band" id="accueil">
+    <div class="hero-text">
+      <span class="onair"><i></i><span data-i="onAir"></span></span>
+      <h1 id="nom"></h1>
+      <p class="role" id="titre"></p>
+      <p class="bio" id="bio"></p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero-pic" aria-hidden="true">
+      <svg class="rings" viewBox="0 0 400 400" id="rings"></svg>
+      <div class="avatar" id="avatar"></div>
+    </div>
+  </section>
+
+  <!-- 2. Les 3 talents -->
+  <section class="band talents full" id="talents">
+    <span class="rule"></span>
+    <h2 data-i="talentsTitle"></h2>
+    <p class="lead" data-i="talentsLead"></p>
+    <div class="talent-grid" id="talentGrid"></div>
+  </section>
+
+  <!-- 2 bis. Galerie coulisses -->
+  <section class="band gallery" id="galerie">
+    <span class="rule"></span>
+    <h2 data-i="galTitle"></h2>
+    <div class="gal-head"><p class="lead" data-i="galLead"></p>
+      <div class="gal-nav"><button id="gPrev" aria-label="Previous">‹</button><button id="gNext" aria-label="Next">›</button></div></div>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <!-- 3. Contact -->
+  <section class="band contact full" id="contact">
+    <div class="sec-head">
+      <div><span class="rule"></span><h2 data-i="contactTitle"></h2><p class="lead" data-i="contactLead"></p></div>
+      <img class="arch" id="contactPhoto" alt="" loading="lazy">
+    </div>
+    <form class="steps" id="contactForm" novalidate>
+      <div class="step" role="group"><div class="sh"><b>1</b><span data-i="step1"></span></div><div class="chips" id="svcChips"></div></div>
+      <div class="step" role="group"><div class="sh"><b>2</b><span data-i="step2"></span></div><div class="chips" id="prodChips"></div>
+        <input id="prodName" type="text" data-ph="prodPh"></div>
+      <div class="step" role="group"><div class="sh"><b>3</b><span data-i="step3"></span></div>
+        <input id="cName" type="text" data-ph="namePh">
+        <textarea id="cMsg" rows="5" data-ph="msgPh"></textarea></div>
+      <div class="step" role="group"><div class="sh"><b>4</b><span data-i="step4"></span></div><div class="channels" id="channels"></div>
+        <p class="note" id="formNote" role="status"></p></div>
+    </form>
+  </section>
+
+  <!-- 4. Réseaux -->
+  <section class="band social" id="reseaux">
+    <div class="social-grid">
+      <img class="arch" id="socialPhoto" alt="" loading="lazy">
+      <div><span class="rule"></span><h2 data-i="socialTitle"></h2><p class="lead" data-i="socialLead"></p><div class="social-list" id="socialList"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span id="footName"></span> · <span id="year"></span></footer>
+
+<!-- Fenêtre des travaux -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-head" id="mHead">
+      <h3 id="mTitle"></h3>
+      <button class="x" id="mClose" aria-label="Fermer">×</button>
+    </div>
+    <div class="cats" id="mCats"></div>
+    <div class="works" id="mWorks"></div>
+  </div>
+</div>
+
+<!-- Agrandissement des photos -->
+<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""><button class="x" id="lbClose" aria-label="Fermer">×</button></div>
+
+<script src="contenu.js"></script>
+<script src="data/travaux.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace admin — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Page d'administration : ajoute tes travaux sans toucher au code. */
+:root{--bg:#fff;--beige:#f4ece1;--sand:#e3d2bc;--wine:#6e1a2c;--wine2:#8e2c41;--ink:#2b1418;--muted:#7a6460;--line:rgba(110,26,44,.14);--ok:#1f7a4a;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--beige);color:var(--ink);font:16px/1.55 "Poppins","Noto Kufi Arabic",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px);background:var(--wine);color:#fff}
+header b{font-weight:600;margin-inline-end:auto}
+header a{color:#f4ece1;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:26px;margin:8px 0 4px;color:var(--wine)}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:14px}
+.card{background:#fff;border-radius:20px;padding:22px;margin:16px 0;border:1px solid var(--line)}
+label{display:block;font-weight:500;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=password],input[type=url],select,textarea{width:100%;border:1px solid var(--sand);border-radius:12px;padding:11px 13px;font-size:16px;background:#fff}
+input[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
+input[type=file]{width:100%;padding:14px;border:2px dashed var(--sand);border-radius:14px;background:var(--beige);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--wine);color:#fff;font-weight:600;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--wine2)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:#fff;color:var(--wine);border:1px solid var(--wine)}
+.btn.wide{width:100%;margin-top:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 0;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:500;color:var(--muted);min-height:44px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--wine)}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;white-space:pre-line}
+.msg:empty{display:none}
+.msg.ok{background:#e6f4ec;color:var(--ok)}.msg.err{background:#fbe9e7;color:var(--err)}.msg.info{background:var(--beige);color:var(--ink)}
+.preview{margin-top:12px}.preview img{max-width:100%;max-height:280px;border-radius:12px;display:block}.preview audio,.preview video{width:100%}
+.list{display:flex;flex-direction:column;gap:8px}
+.group{margin:18px 0 8px;font-weight:600;color:var(--wine)}
+.row{display:flex;align-items:center;gap:10px;background:var(--beige);border-radius:14px;padding:8px 8px 8px 12px}
+.row.del{opacity:.4;text-decoration:line-through}
+.row .thumb{width:46px;height:46px;flex:none;border-radius:10px;object-fit:cover;background:var(--sand);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--wine)}
+.row .txt{flex:1;line-height:1.3}
+.row .txt small{display:block;color:var(--muted);font-size:13px}
+.row button{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.row button.x{color:var(--err)}
+.savebar{position:sticky;bottom:12px;margin-top:16px}
+.hide{display:none!important}
+ol.steps{padding-inline-start:20px;margin:8px 0 0}ol.steps li{margin:6px 0}
+code{background:var(--beige);padding:1px 6px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<header><b>Espace admin</b><a href="./" target="_blank" rel="noopener">Voir le site ↗</a></header>
+<main>
+
+<!-- ============ CONNEXION ============ -->
+<section id="setup" class="hide">
+  <h1>Connexion à ton site</h1>
+  <p class="muted">À faire une seule fois sur chaque appareil (téléphone, ordinateur). Ensuite, tu restes connecté.</p>
+  <div class="card">
+    <label for="sOwner">Ton nom d'utilisateur GitHub</label>
+    <input id="sOwner" type="text" autocapitalize="off" autocomplete="off" spellcheck="false">
+    <label for="sRepo">Le nom de ton dépôt <small>(par exemple : nom.github.io)</small></label>
+    <input id="sRepo" type="text" autocapitalize="off" autocomplete="off" spellcheck="false">
+    <label for="sToken">Ton jeton d'accès GitHub <small>(commence par github_pat_)</small></label>
+    <input id="sToken" type="password" autocomplete="off" spellcheck="false">
+    <button class="btn wide" id="sGo">Se connecter</button>
+    <div class="msg" id="sMsg"></div>
+  </div>
+  <div class="card">
+    <h2>Comment obtenir ton jeton ?</h2>
+    <ol class="steps">
+      <li>Sur github.com, va dans <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>, puis <b>Generate new token</b>.</li>
+      <li>Nom : <code>Admin portfolio</code>. Expiration : la durée la plus longue proposée.</li>
+      <li><b>Repository access</b> : <b>Only select repositories</b>, puis choisis ton dépôt du site.</li>
+      <li><b>Permissions → Repository permissions → Contents</b> : <b>Read and write</b>.</li>
+      <li>Clique sur <b>Generate token</b>, copie-le et colle-le ci-dessus.</li>
+    </ol>
+    <p class="muted" style="margin-top:10px">Ce jeton est comme un mot de passe : il reste seulement sur cet appareil. Ne le donne à personne et ne te connecte pas sur un appareil partagé.</p>
+  </div>
+</section>
+
+<!-- ============ ESPACE ADMIN ============ -->
+<section id="app" class="hide">
+  <h1>Bonjour 👋</h1>
+  <p class="muted" id="repoInfo"></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="add" aria-selected="true">➕ Ajouter un travail</button>
+    <button role="tab" data-tab="list" aria-selected="false">📂 Mes travaux</button>
+    <button role="tab" data-tab="gal" aria-selected="false">🖼️ Galerie</button>
+    <button role="tab" data-tab="set" aria-selected="false">⚙️ Réglages</button>
+  </div>
+
+  <!-- Ajouter un travail -->
+  <div class="card" data-panel="add">
+    <h2>Nouveau travail</h2>
+    <label>1. Le talent</label><div class="chips" id="aTalent"></div>
+    <label>2. La catégorie</label><div class="chips" id="aCat"></div>
+    <label>3. Le type</label>
+    <div class="chips" id="aType">
+      <button type="button" data-v="audio" aria-pressed="true">🎙️ Audio</button>
+      <button type="button" data-v="youtube" aria-pressed="false">▶️ Lien YouTube</button>
+      <button type="button" data-v="photo" aria-pressed="false">📷 Photo</button>
+      <button type="button" data-v="video" aria-pressed="false">🎬 Fichier vidéo</button>
+    </div>
+    <div id="aFileBox">
+      <label for="aFile">4. Ton fichier <small id="aFileHint"></small></label>
+      <input id="aFile" type="file">
+      <div class="preview" id="aPrev"></div>
+    </div>
+    <div id="aLinkBox" class="hide">
+      <label for="aLink">4. Le lien YouTube <small>(vidéo normale ou Shorts, de préférence « non répertoriée »)</small></label>
+      <input id="aLink" type="url" placeholder="https://youtube.com/shorts/...">
+    </div>
+    <label for="aTfr">5. Le titre en français</label>
+    <input id="aTfr" type="text" placeholder="Ex : Pub pour une marque de café">
+    <label for="aTar">Titre en arabe <small>(facultatif : sinon le titre français est utilisé)</small></label>
+    <input id="aTar" type="text" dir="rtl">
+    <label for="aTen">Titre en anglais <small>(facultatif)</small></label>
+    <input id="aTen" type="text">
+    <label for="aPos">Où l'afficher ?</label>
+    <select id="aPos"><option value="first">En premier (en haut de la liste)</option><option value="last">À la fin</option></select>
+    <button class="btn wide" id="aGo">Publier sur le site</button>
+    <div class="msg" id="aMsg"></div>
+  </div>
+
+  <!-- Mes travaux -->
+  <div class="card hide" data-panel="list">
+    <h2>Mes travaux</h2>
+    <p class="muted">Change l'ordre avec ↑ ↓, supprime avec ✕, puis clique sur « Enregistrer ».</p>
+    <div class="list" id="lList"></div>
+    <div class="savebar"><button class="btn wide hide" id="lSave">Enregistrer les changements</button></div>
+    <div class="msg" id="lMsg"></div>
+  </div>
+
+  <!-- Galerie -->
+  <div class="card hide" data-panel="gal">
+    <h2>Ajouter une photo à la galerie « Coulisses »</h2>
+    <label for="gFile">La photo</label>
+    <input id="gFile" type="file" accept="image/*">
+    <div class="preview" id="gPrev"></div>
+    <label for="gLfr">Légende en français</label><input id="gLfr" type="text" placeholder="Ex : En studio">
+    <label for="gLar">Légende en arabe <small>(facultatif)</small></label><input id="gLar" type="text" dir="rtl">
+    <label for="gLen">Légende en anglais <small>(facultatif)</small></label><input id="gLen" type="text">
+    <label for="gPos">Partie de la photo à garder visible</label>
+    <select id="gPos"><option value="50% 25%">Le haut (visage en haut de la photo)</option><option value="50% 45%" selected>Le centre</option><option value="50% 75%">Le bas</option></select>
+    <button class="btn wide" id="gGo">Ajouter à la galerie</button>
+    <div class="msg" id="gMsg"></div>
+  </div>
+  <div class="card hide" data-panel="gal">
+    <h2>Photos de la galerie</h2>
+    <div class="list" id="gList"></div>
+    <div class="savebar"><button class="btn wide hide" id="gSave">Enregistrer les changements</button></div>
+    <div class="msg" id="gMsg2"></div>
+  </div>
+
+  <!-- Réglages -->
+  <div class="card hide" data-panel="set">
+    <h2>Réglages</h2>
+    <p id="setInfo"></p>
+    <p class="muted">Ton nom, ta bio, tes chiffres, tes contacts et tes réseaux se modifient dans le fichier <code>contenu.js</code> (voir GUIDE.md).</p>
+    <button class="btn ghost" id="logout">Se déconnecter de cet appareil</button>
+  </div>
+</section>
+</main>
+
+<script src="contenu.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr = v => v == null ? "" : typeof v === "string" ? v : (v.fr || v.en || v.ar || "");
+const DATA_PATH = "data/travaux.js";
+const FOLDER = { audio: "media/audio", photo: "media/photos", video: "media/videos" };
+const ACCEPT = { audio: "audio/*,.mp3,.m4a,.wav,.ogg", photo: "image/*", video: "video/mp4,video/webm,.mp4,.webm,.mov" };
+const HINT = { audio: "(MP3 de préférence, 30 à 60 secondes idéalement)", photo: "(JPG ou PNG, elle sera allégée automatiquement)", video: "(MP4 de moins de 40 Mo ; sinon, mets-la sur YouTube)" };
+const MAX_MB = { audio: 20, photo: 20, video: 40 };
+const TYPE_LABEL = { audio: "Audio", youtube: "YouTube", photo: "Photo", video: "Vidéo" };
+
+/* ---------- Connexion GitHub ---------- */
+let cfg = null;
+try { cfg = JSON.parse(localStorage.getItem("admin-github") || "null"); } catch(e) {}
+
+async function api(path, opts = {}) {
+  const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}${path}`, {
+    ...opts,
+    headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}) }
+  });
+  if (r.status === 404 && opts.allow404) return null;
+  if (!r.ok) {
+    let m = ""; try { m = (await r.json()).message || ""; } catch(e) {}
+    const err = new Error(m || ("Erreur " + r.status)); err.status = r.status; throw err;
+  }
+  return r.status === 204 ? {} : r.json();
+}
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+const getFile = p => api(`/contents/${enc(p)}?ref=${encodeURIComponent(cfg.branch)}`, { allow404: true });
+const putFile = (p, content, message, sha) => api(`/contents/${enc(p)}`, { method: "PUT", body: JSON.stringify({ message, content, branch: cfg.branch, ...(sha ? { sha } : {}) }) });
+const delFile = (p, sha, message) => api(`/contents/${enc(p)}`, { method: "DELETE", body: JSON.stringify({ message, sha, branch: cfg.branch }) });
+
+function friendly(e) {
+  if (e.status === 401) return "Ton jeton n'est pas valide ou a expiré. Va dans Réglages → Se déconnecter, puis reconnecte-toi avec un nouveau jeton.";
+  if (e.status === 403) return "Ton jeton n'a pas le droit d'écrire. Vérifie la permission « Contents : Read and write ».";
+  if (e.status === 404) return "Dépôt introuvable. Vérifie ton nom d'utilisateur, le nom du dépôt, et que le jeton donne accès à ce dépôt.";
+  if (e.status === 409) return "Une autre modification était en cours. Réessaie dans quelques secondes.";
+  if (e.status === 413 || e.status === 422) return "Le fichier est trop lourd ou invalide. Pour une vidéo, mets-la plutôt sur YouTube.";
+  if (e instanceof TypeError) return "Pas de connexion Internet, ou GitHub ne répond pas. Réessaie.";
+  return "Erreur : " + e.message;
+}
+function msg(el, text, kind = "info") { el.className = "msg " + kind; el.textContent = text; }
+
+/* Texte (UTF-8) <-> base64 */
+const b64FromText = s => { const b = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < b.length; i += 0x8000) x += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(x); };
+const textFromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const b64FromBlob = blob => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(blob); });
+
+/* ---------- Données du site (data/travaux.js) ---------- */
+async function readData() {
+  const f = await getFile(DATA_PATH);
+  if (!f) return { data: { travaux: [], galerie: [] }, sha: null };
+  const txt = textFromB64(f.content);
+  const json = txt.slice(txt.indexOf("=", txt.indexOf("window.TRAVAUX")) + 1, txt.lastIndexOf(";"));
+  const data = JSON.parse(json);
+  data.travaux = data.travaux || []; data.galerie = data.galerie || [];
+  return { data, sha: f.sha };
+}
+async function saveData(change, message) {
+  // Relit la dernière version, applique le changement, enregistre (2 essais en cas de conflit)
+  for (let i = 0; i < 2; i++) {
+    const { data, sha } = await readData();
+    change(data);
+    const txt = "/* Fichier géré par la page admin.html : pas besoin de le modifier à la main. */\nwindow.TRAVAUX = " + JSON.stringify(data, null, 2) + ";\n";
+    try { await putFile(DATA_PATH, b64FromText(txt), message, sha); state = data; return; }
+    catch (e) { if (e.status !== 409 || i) throw e; }
+  }
+}
+
+/* ---------- Fichiers ---------- */
+const slug = s => (s || "fichier").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "fichier";
+const extOf = name => ((name.match(/\.([a-z0-9]{2,4})$/i) || [])[1] || "").toLowerCase();
+
+async function shrinkImage(file) {
+  if (/gif|svg/.test(file.type)) return { blob: file, ext: extOf(file.name) || "gif" };
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.84));
+    return { blob, ext: "jpg" };
+  } catch (e) { throw new Error("Cette photo ne peut pas être lue. Essaie avec une photo en JPG ou PNG."); }
+  finally { URL.revokeObjectURL(url); }
+}
+async function uploadMedia(file, kind, title) {
+  let blob = file, ext = extOf(file.name);
+  if (kind === "photo") ({ blob, ext } = await shrinkImage(file));
+  if (blob.size > MAX_MB[kind] * 1024 * 1024) throw new Error(`Fichier trop lourd (${(blob.size / 1048576).toFixed(1)} Mo, maximum ${MAX_MB[kind]} Mo).` + (kind === "video" ? " Mets plutôt cette vidéo sur YouTube et ajoute son lien." : ""));
+  const path = `${FOLDER[kind]}/${slug(title)}-${Date.now().toString(36)}.${ext || "bin"}`;
+  await putFile(path, await b64FromBlob(blob), `Ajout : ${title}`);
+  return path;
+}
+function ytId(url) { const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : null; }
+const titleObj = (f, a, e) => { const o = { fr: f.trim() }; if (a.trim()) o.ar = a.trim(); if (e.trim()) o.en = e.trim(); return o; };
+
+/* ---------- Écran de connexion ---------- */
+function showSetup() {
+  $("#setup").classList.remove("hide"); $("#app").classList.add("hide");
+  const h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/i);
+  if (m) {
+    $("#sOwner").value = m[1];
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    $("#sRepo").value = seg && !/\.html$/.test(seg) ? seg : h;
+  }
+}
+$("#sGo").onclick = async () => {
+  const owner = $("#sOwner").value.trim(), repo = $("#sRepo").value.trim(), token = $("#sToken").value.trim();
+  if (!owner || !repo || !token) return msg($("#sMsg"), "Remplis les trois champs.", "err");
+  $("#sGo").disabled = true; msg($("#sMsg"), "Vérification…");
+  cfg = { owner, repo, token, branch: "main" };
+  try {
+    const info = await api("");
+    if (!info.permissions || !info.permissions.push) throw Object.assign(new Error("no push"), { status: 403 });
+    cfg.branch = info.default_branch || "main";
+    try { localStorage.setItem("admin-github", JSON.stringify(cfg)); } catch(e) {}
+    start();
+  } catch (e) { cfg = null; msg($("#sMsg"), friendly(e), "err"); }
+  $("#sGo").disabled = false;
+};
+$("#logout").onclick = () => { try { localStorage.removeItem("admin-github"); } catch(e) {} cfg = null; location.reload(); };
+
+/* ---------- Onglets ---------- */
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-panel]").forEach(p => p.classList.toggle("hide", p.dataset.panel !== b.dataset.tab));
+});
+
+/* ---------- Ajouter un travail ---------- */
+const form = { talent: SITE.talents[0].id, cat: SITE.talents[0].categories[0].id, type: "audio" };
+function renderAddForm() {
+  $("#aTalent").innerHTML = SITE.talents.map(t => `<button type="button" data-v="${esc(t.id)}" aria-pressed="${t.id === form.talent}">${esc(fr(t.nom))}</button>`).join("");
+  const cats = SITE.talents.find(t => t.id === form.talent).categories;
+  if (!cats.some(c => c.id === form.cat)) form.cat = cats[0].id;
+  $("#aCat").innerHTML = cats.map(c => `<button type="button" data-v="${esc(c.id)}" aria-pressed="${c.id === form.cat}">${esc(fr(c.nom))}</button>`).join("");
+  document.querySelectorAll("#aType button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === form.type));
+  const isLink = form.type === "youtube";
+  $("#aFileBox").classList.toggle("hide", isLink); $("#aLinkBox").classList.toggle("hide", !isLink);
+  if (!isLink) { $("#aFile").accept = ACCEPT[form.type]; $("#aFileHint").textContent = HINT[form.type]; }
+}
+$("#aTalent").onclick = e => { const b = e.target.closest("button"); if (b) { form.talent = b.dataset.v; renderAddForm(); } };
+$("#aCat").onclick = e => { const b = e.target.closest("button"); if (b) { form.cat = b.dataset.v; renderAddForm(); } };
+$("#aType").onclick = e => { const b = e.target.closest("button"); if (b) { form.type = b.dataset.v; $("#aFile").value = ""; $("#aPrev").innerHTML = ""; renderAddForm(); } };
+function preview(input, box) {
+  const f = input.files[0]; box.innerHTML = ""; if (!f) return;
+  const url = URL.createObjectURL(f);
+  if (f.type.startsWith("image/")) box.innerHTML = `<img src="${url}" alt="">`;
+  else if (f.type.startsWith("audio/")) box.innerHTML = `<audio controls src="${url}"></audio>`;
+  else if (f.type.startsWith("video/")) box.innerHTML = `<video controls src="${url}"></video>`;
+  box.insertAdjacentHTML("beforeend", `<p class="muted">${esc(f.name)} · ${(f.size / 1048576).toFixed(1)} Mo</p>`);
+}
+$("#aFile").onchange = () => preview($("#aFile"), $("#aPrev"));
+$("#gFile").onchange = () => preview($("#gFile"), $("#gPrev"));
+
+$("#aGo").onclick = async () => {
+  const m = $("#aMsg"), title = $("#aTfr").value.trim();
+  if (!title) return msg(m, "Écris au moins le titre en français.", "err");
+  const item = { talent: form.talent, categorie: form.cat, type: form.type, titre: titleObj(title, $("#aTar").value, $("#aTen").value) };
+  if (form.type === "youtube") {
+    const link = $("#aLink").value.trim();
+    if (!ytId(link)) return msg(m, "Ce lien YouTube n'est pas reconnu. Copie-le avec le bouton « Partager » de YouTube.", "err");
+    item.lien = link;
+  } else if (!$("#aFile").files[0]) return msg(m, "Choisis ton fichier (étape 4).", "err");
+  $("#aGo").disabled = true;
+  try {
+    if (form.type !== "youtube") { msg(m, "Envoi du fichier… (ça peut prendre un moment)"); item.fichier = await uploadMedia($("#aFile").files[0], form.type, title); }
+    msg(m, "Mise à jour du site…");
+    const first = $("#aPos").value === "first";
+    await saveData(d => first ? d.travaux.unshift(item) : d.travaux.push(item), `Nouveau travail : ${title}`);
+    msg(m, `✅ « ${title} » est publié !\nIl apparaîtra sur le site dans 1 à 2 minutes (recharge la page du site).`, "ok");
+    ["#aTfr", "#aTar", "#aTen", "#aLink"].forEach(s => $(s).value = ""); $("#aFile").value = ""; $("#aPrev").innerHTML = "";
+    renderLists();
+  } catch (e) { msg(m, e.status ? friendly(e) : (e.message || friendly(e)), "err"); }
+  $("#aGo").disabled = false;
+};
+
+/* ---------- Listes (travaux et galerie) ---------- */
+let state = { travaux: [], galerie: [] };
+let edit = { travaux: null, galerie: null };   // copies en cours de modification
+function rowHTML(item, i, n, key, arr) {
+  const same = key === "travaux" ? arr.map((x, j) => x.talent === item.talent ? j : -1).filter(j => j >= 0) : arr.map((x, j) => j);
+  const first = same[0] === i, last = same[same.length - 1] === i;
+  const kind = item.type || "photo", file = item.fichier || "";
+  const raw = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${file}`;
+  const yid = item.lien ? ytId(item.lien) : null;
+  const thumb = kind === "photo" && file ? `<img class="thumb" src="${esc(raw)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=thumb>📷</span>'">`
+    : yid ? `<img class="thumb" src="https://i.ytimg.com/vi/${yid}/default.jpg" alt="" loading="lazy" onerror="this.outerHTML='<span class=thumb>▶️</span>'">`
+    : `<span class="thumb">${kind === "audio" ? "🎙️" : "🎬"}</span>`;
+  const cat = key === "travaux" ? (SITE.talents.find(t => t.id === item.talent)?.categories.find(c => c.id === item.categorie)) : null;
+  const sub = key === "travaux" ? `${TYPE_LABEL[kind] || kind}${cat ? " · " + fr(cat.nom) : ""}` : "";
+  return `<div class="row${item._del ? " del" : ""}">${thumb}<div class="txt">${esc(fr(item.titre || item.legende)) || "(sans titre)"}<small>${esc(sub)}</small></div>
+    <button data-k="${key}" data-a="up" data-i="${i}" aria-label="Monter" ${first ? "disabled" : ""}>↑</button>
+    <button data-k="${key}" data-a="down" data-i="${i}" aria-label="Descendre" ${last ? "disabled" : ""}>↓</button>
+    <button class="x" data-k="${key}" data-a="del" data-i="${i}" aria-label="Supprimer">${item._del ? "↺" : "✕"}</button></div>`;
+}
+function renderLists() {
+  const tv = edit.travaux || state.travaux;
+  $("#lList").innerHTML = tv.length ? SITE.talents.map(t => {
+    const rows = tv.map((it, i) => it.talent === t.id ? rowHTML(it, i, tv.length, "travaux", tv) : "").join("");
+    return rows ? `<div class="group">${esc(fr(t.nom))}</div>${rows}` : "";
+  }).join("") : `<p class="muted">Aucun travail pour l'instant.</p>`;
+  const gv = edit.galerie || state.galerie;
+  $("#gList").innerHTML = gv.length ? gv.map((it, i) => rowHTML(it, i, gv.length, "galerie", gv)).join("") : `<p class="muted">Aucune photo.</p>`;
+  $("#lSave").classList.toggle("hide", !edit.travaux); $("#gSave").classList.toggle("hide", !edit.galerie);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  const k = b.dataset.k, i = +b.dataset.i;
+  const arr = edit[k] = edit[k] || state[k].map(x => ({ ...x }));
+  if (b.dataset.a === "del") arr[i]._del = !arr[i]._del;
+  else {
+    // Échange avec l'élément voisin du même talent (pour les travaux) ou le voisin direct (galerie)
+    const step = b.dataset.a === "up" ? -1 : 1; let j = i + step;
+    while (k === "travaux" && j >= 0 && j < arr.length && arr[j].talent !== arr[i].talent) j += step;
+    if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  renderLists();
+});
+async function saveList(k, btn, box) {
+  btn.disabled = true; msg(box, "Enregistrement…");
+  const arr = edit[k], removed = arr.filter(x => x._del);
+  try {
+    await saveData(d => { d[k] = arr.filter(x => !x._del).map(({ _del, ...x }) => x); }, k === "travaux" ? "Mise à jour des travaux" : "Mise à jour de la galerie");
+    // Supprime aussi les fichiers qui ne sont plus utilisés nulle part
+    const used = new Set([...state.travaux, ...state.galerie].map(x => x.fichier).concat(Object.values(SITE).flatMap(v => typeof v === "string" ? [v] : [])));
+    SITE.talents.forEach(t => { used.add(t.photo); used.add(t.banniere); }); used.add(SITE.profil.photo);
+    for (const x of removed) if (x.fichier && x.fichier.startsWith("media/") && !used.has(x.fichier)) {
+      try { const f = await getFile(x.fichier); if (f) await delFile(x.fichier, f.sha, `Suppression : ${x.fichier}`); } catch (e) {}
+    }
+    edit[k] = null; renderLists();
+    msg(box, "✅ Enregistré ! Le site sera à jour dans 1 à 2 minutes.", "ok");
+  } catch (e) { msg(box, friendly(e), "err"); }
+  btn.disabled = false;
+}
+$("#lSave").onclick = () => saveList("travaux", $("#lSave"), $("#lMsg"));
+$("#gSave").onclick = () => saveList("galerie", $("#gSave"), $("#gMsg2"));
+
+/* ---------- Galerie : ajouter une photo ---------- */
+$("#gGo").onclick = async () => {
+  const m = $("#gMsg"), f = $("#gFile").files[0], lfr = $("#gLfr").value.trim();
+  if (!f) return msg(m, "Choisis une photo.", "err");
+  if (!lfr) return msg(m, "Écris au moins la légende en français.", "err");
+  $("#gGo").disabled = true;
+  try {
+    msg(m, "Envoi de la photo…");
+    const fichier = await uploadMedia(f, "photo", lfr);
+    msg(m, "Mise à jour du site…");
+    await saveData(d => d.galerie.unshift({ fichier, position: $("#gPos").value, legende: titleObj(lfr, $("#gLar").value, $("#gLen").value) }), `Galerie : ${lfr}`);
+    msg(m, "✅ Photo ajoutée en premier dans la galerie ! Visible sur le site dans 1 à 2 minutes.", "ok");
+    ["#gLfr", "#gLar", "#gLen"].forEach(s => $(s).value = ""); $("#gFile").value = ""; $("#gPrev").innerHTML = "";
+    renderLists();
+  } catch (e) { msg(m, e.status ? friendly(e) : (e.message || friendly(e)), "err"); }
+  $("#gGo").disabled = false;
+};
+
+/* ---------- Démarrage ---------- */
+async function start() {
+  $("#setup").classList.add("hide"); $("#app").classList.remove("hide");
+  $("#repoInfo").textContent = `Connecté au dépôt ${cfg.owner}/${cfg.repo}`;
+  $("#setInfo").textContent = `Dépôt : ${cfg.owner}/${cfg.repo} · branche ${cfg.branch}`;
+  renderAddForm();
+  try { state = (await readData()).data; renderLists(); }
+  catch (e) { msg($("#aMsg"), friendly(e), "err"); }
+}
+cfg && cfg.token ? start() : showSetup();
+}
+</script>
+</body>
+</html>
