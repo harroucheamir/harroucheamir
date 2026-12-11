@@ -2,6 +2,15 @@
 window.TRAVAUX = {
   "travaux": [
     {
+      "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
+        "fr": "momo az tapis auto"
+      },
+      "fichier": "media/audio/momo-az-tapis-auto-mxjdwh5n.mp3"
+    },
+    {
       "talent": "mediaface",
       "categorie": "apps",
       "type": "photo",
