@@ -6,6 +6,15 @@ window.TRAVAUX = {
       "categorie": "dz",
       "type": "audio",
       "titre": {
+        "fr": "sandale commerce"
+      },
+      "fichier": "media/audio/sandale-commerce-mxjdy7le.mp3"
+    },
+    {
+      "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
         "fr": "momo az tapis auto"
       },
       "fichier": "media/audio/momo-az-tapis-auto-mxjdwh5n.mp3"
