@@ -11,6 +11,15 @@ window.TRAVAUX = {
         "ar": "تصوير لتطبيق",
         "en": "Shooting for an app"
       }
+    },
+    {
+      "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
+        "fr": "rokhi choes sandale deux en in"
+      },
+      "fichier": "media/audio/rokhi-choes-sandale-deux-en-in-mxjdtwhv.mp3"
     }
   ],
   "galerie": [
