@@ -3,6 +3,15 @@ window.TRAVAUX = {
   "travaux": [
     {
       "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
+        "fr": "soulier sandale ecommerce"
+      },
+      "fichier": "media/audio/soulier-sandale-ecommerce-mxj97zkx.wav"
+    },
+    {
+      "talent": "voixoff",
       "categorie": "fusha",
       "type": "audio",
       "fichier": "media/audio/exemple-fusha.mp3",
