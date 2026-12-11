@@ -6,6 +6,15 @@ window.TRAVAUX = {
       "categorie": "dz",
       "type": "audio",
       "titre": {
+        "fr": "sandale deux en un"
+      },
+      "fichier": "media/audio/sandale-deux-en-un-mxj99ksx.wav"
+    },
+    {
+      "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
         "fr": "soulier sandale ecommerce"
       },
       "fichier": "media/audio/soulier-sandale-ecommerce-mxj97zkx.wav"
