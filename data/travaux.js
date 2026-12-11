@@ -6,6 +6,15 @@ window.TRAVAUX = {
       "categorie": "dz",
       "type": "audio",
       "titre": {
+        "fr": "tapis momo az auto"
+      },
+      "fichier": "media/audio/tapis-momo-az-auto-mxje44fn.mp3"
+    },
+    {
+      "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
         "fr": "ensemble sport"
       },
       "fichier": "media/audio/ensemble-sport-mxjdzj8b.mp3"
