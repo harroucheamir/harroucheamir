@@ -20,6 +20,15 @@ window.TRAVAUX = {
         "fr": "rokhi choes sandale deux en in"
       },
       "fichier": "media/audio/rokhi-choes-sandale-deux-en-in-mxjdtwhv.mp3"
+    },
+    {
+      "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
+        "fr": "kahwa publicity"
+      },
+      "fichier": "media/audio/kahwa-publicity-mxjdv757.mp3"
     }
   ],
   "galerie": [
