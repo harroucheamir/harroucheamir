@@ -6,6 +6,15 @@ window.TRAVAUX = {
       "categorie": "dz",
       "type": "audio",
       "titre": {
+        "fr": "ensemble sport"
+      },
+      "fichier": "media/audio/ensemble-sport-mxjdzj8b.mp3"
+    },
+    {
+      "talent": "voixoff",
+      "categorie": "dz",
+      "type": "audio",
+      "titre": {
         "fr": "sandale commerce"
       },
       "fichier": "media/audio/sandale-commerce-mxjdy7le.mp3"
